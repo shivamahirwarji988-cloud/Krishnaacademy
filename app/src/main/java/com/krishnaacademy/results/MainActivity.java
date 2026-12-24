@@ -56,11 +56,17 @@ public final class MainActivity extends Activity {
         toolbar.setPadding(dp(12), dp(8), dp(12), dp(8));
         toolbar.setBackgroundColor(Color.WHITE);
 
+        android.widget.ImageView logo = new android.widget.ImageView(this);
+        logo.setImageResource(R.drawable.ic_academy_book);
+        logo.setContentDescription("Krishna Academy green book logo");
+        toolbar.addView(logo, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
         TextView brand = new TextView(this);
-        brand.setText("KA  Krishna Academy");
+        brand.setText("Krishna Academy");
         brand.setTextColor(Color.rgb(23, 42, 58));
         brand.setTextSize(15);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
+        brand.setPadding(dp(7), 0, 0, 0);
         toolbar.addView(brand, new LinearLayout.LayoutParams(0, dp(44), 1f));
 
         toolbar.addView(navButton("Results", STUDENT_URL));
