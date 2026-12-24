@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: krishna-academy-results
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: COACHING_HOST
+        value: 0.0.0.0
+      - key: COACHING_SECURE_COOKIES
+        value: "1"
+      - key: COACHING_ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false

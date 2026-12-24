@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Krishna Academy | Student Results</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Krishna Academy Home"><span class="brand-mark">KA</span><span>Krishna <span class="brand-light">Academy</span></span></a>
+    <a class="admin-link" href="/admin">Admin login <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="page-shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> STUDENT RESULT PORTAL</div>
+      <h1>Your hard work,<br><span>your result.</span></h1>
+      <p class="intro-copy">Class 11 &amp; 12 ke coaching test results — securely, whenever you need them.</p>
+      <div class="intro-note"><span class="shield-icon">✓</span> Results sirf aapki details verify hone ke baad dikhte hain.</div>
+    </section>
+    <section class="result-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div class="card-icon" aria-hidden="true">↗</div>
+        <div><h2 id="form-title">Check your result</h2><p>Enter your student details below</p></div>
+      </div>
+      <form id="lookup-form">
+        <label for="lookup-class">Class</label>
+        <select id="lookup-class" name="class" required>
+          <option value="">Select class</option><option value="11">Class 11</option><option value="12">Class 12</option>
+        </select>
+        <label for="lookup-roll">Roll number</label>
+        <input id="lookup-roll" name="roll" autocomplete="off" placeholder="e.g. 11024" maxlength="20" required>
+        <label for="lookup-dob">Date of birth <span class="label-hint">for verification</span></label>
+        <input id="lookup-dob" name="dob" type="date" autocomplete="bday" required>
+        <label for="lookup-test">Test</label>
+        <select id="lookup-test" name="test_id" required disabled>
+          <option value="">Select class first</option>
+        </select>
+        <button class="button button-primary full-width" type="submit">View result <span aria-hidden="true">→</span></button>
+        <p id="lookup-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="result-panel" class="result-panel" hidden></div>
+      <p class="privacy-note"><span aria-hidden="true">◇</span> Your details are used only to verify your result.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> Krishna Academy</span><span>Class 11 · Class 12</span></footer>
+</body>
+</html>

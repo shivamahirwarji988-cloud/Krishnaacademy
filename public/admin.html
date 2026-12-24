@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Admin | Krishna Academy Results</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">KA</span><span>Krishna <span class="brand-light">Academy</span></span></a>
+    <div class="top-actions"><a class="admin-link" href="/">Student portal <span aria-hidden="true">↗</span></a><button id="logout-button" class="text-button" type="button" hidden>Sign out</button></div>
+  </header>
+  <main class="admin-shell">
+    <section id="login-section" class="login-card">
+      <div class="eyebrow"><span class="live-dot"></span> PRIVATE ADMIN AREA</div>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to manage students, tests and results.</p>
+      <form id="login-form">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary full-width" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <a class="back-link" href="/">← Back to student portal</a>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-title">
+        <div><div class="eyebrow"><span class="live-dot"></span> ADMIN DASHBOARD</div><h1>Results, in your hands.</h1><p class="muted">Add students and tests, then enter or update marks.</p></div>
+      </div>
+      <div class="dashboard-grid">
+        <section class="admin-card">
+          <div class="section-title"><span class="step-number">01</span><div><h2>Add a student</h2><p>Register students in class 11 or 12</p></div></div>
+          <form id="student-form" class="stack-form">
+            <label for="student-name">Student name</label><input id="student-name" name="name" maxlength="100" placeholder="Full name" required>
+            <div class="field-row">
+              <div><label for="student-class">Class</label><select id="student-class" name="class" required><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+              <div><label for="student-roll">Roll number</label><input id="student-roll" name="roll" maxlength="20" placeholder="e.g. 11024" required></div>
+            </div>
+            <label for="student-dob">Date of birth</label><input id="student-dob" name="dob" type="date" required>
+            <button class="button button-secondary" type="submit">Add student <span aria-hidden="true">+</span></button>
+            <p id="student-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="admin-card">
+          <div class="section-title"><span class="step-number">02</span><div><h2>Create a test</h2><p>e.g. PT 1, PT 2, Unit Test</p></div></div>
+          <form id="test-form" class="stack-form">
+            <label for="test-title">Test name</label><input id="test-title" name="title" maxlength="80" placeholder="e.g. PT 1" required>
+            <div class="field-row">
+              <div><label for="test-class">Class</label><select id="test-class" name="class" required><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+              <div><label for="test-date">Test date</label><input id="test-date" name="held_on" type="date" required></div>
+            </div>
+            <button class="button button-secondary" type="submit">Create test <span aria-hidden="true">+</span></button>
+            <p id="test-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="admin-card wide-card">
+          <div class="section-title"><span class="step-number">03</span><div><h2>Enter or update marks</h2><p>Select the test and add the student's score</p></div></div>
+          <form id="result-form" class="stack-form">
+            <div class="field-row field-row-three">
+              <div><label for="result-class">Class</label><select id="result-class" name="class" required><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+              <div><label for="result-test">Test</label><select id="result-test" name="test_id" required><option value="">Select test</option></select></div>
+              <div><label for="result-roll">Student roll number</label><input id="result-roll" name="roll" maxlength="20" placeholder="e.g. 11024" required></div>
+            </div>
+            <div class="field-row">
+              <div><label for="result-marks">Marks obtained</label><input id="result-marks" name="marks" type="number" step="0.01" min="0" placeholder="e.g. 78" required></div>
+              <div><label for="result-max">Maximum marks</label><input id="result-max" name="max_marks" type="number" step="0.01" min="0.01" placeholder="e.g. 100" required></div>
+            </div>
+            <button class="button button-primary" type="submit">Save result <span aria-hidden="true">→</span></button>
+            <p id="result-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="admin-card wide-card">
+          <div class="section-title"><span class="step-number">04</span><div><h2>Upload answer-copy pages</h2><p>Add physical test pages for a student and test</p></div></div>
+          <form id="pages-form" class="stack-form">
+            <div class="field-row field-row-three">
+              <div><label for="pages-class">Class</label><select id="pages-class" name="class" required><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+              <div><label for="pages-test">Test</label><select id="pages-test" name="test_id" required><option value="">Select test</option></select></div>
+              <div><label for="pages-roll">Student roll number</label><input id="pages-roll" name="roll" maxlength="20" placeholder="e.g. 11024" required></div>
+            </div>
+            <label for="pages-files">Answer-copy images <span class="label-hint">JPG, PNG or WEBP · up to 20 pages</span></label>
+            <input id="pages-files" name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+            <button class="button button-secondary" type="submit">Upload pages <span aria-hidden="true">↑</span></button>
+            <p id="pages-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+      <section class="admin-card directory-card">
+        <div class="section-title"><span class="step-number">05</span><div><h2>Student directory</h2><p>Search registered students by name or roll</p></div></div>
+        <form id="directory-form" class="directory-search">
+          <input id="directory-query" name="q" placeholder="Search name or roll number" aria-label="Search name or roll number">
+          <button class="button button-secondary" type="submit">Search</button>
+        </form>
+        <div id="directory-results" class="directory-results"><p class="muted">Sign in to view the student directory.</p></div>
+      </section>
+      <p class="admin-footnote">Student details and scores are private. Only share the student portal link with your learners.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> Krishna Academy</span><span>Secure admin access</span></footer>
+</body>
+</html>

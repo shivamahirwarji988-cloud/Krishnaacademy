@@ -31,5 +31,14 @@ render.experimental.xml
 # Google Services (e.g. APIs or Firebase)
 google-services.json
 
+# Local web-app data and Python environment
+__pycache__/
+*.py[cod]
+results.sqlite3
+results.sqlite3-shm
+results.sqlite3-wal
+uploads/
+.venv/
+
 # Android Profiling
 *.hprof
