@@ -1,2 +1,2 @@
 # Krishnaacademy
-Krishna academy   welcome 
+Krishna Academy   welcome 
