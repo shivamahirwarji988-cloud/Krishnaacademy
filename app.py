@@ -51,13 +51,30 @@ else:
     DB_INTEGRITY_ERROR = sqlite3.IntegrityError
 
 
+class PostgresConnection:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, query, params=()):
+        return self.connection.execute(query.replace("?", "%s"), params)
+
+    def __enter__(self):
+        self.connection.__enter__()
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return self.connection.__exit__(exc_type, exc_value, traceback)
+
+
 def connect():
     if DATABASE_URL:
-        return psycopg.connect(
-            DATABASE_URL,
-            connect_timeout=10,
-            prepare_threshold=None,
-            row_factory=dict_row,
+        return PostgresConnection(
+            psycopg.connect(
+                DATABASE_URL,
+                connect_timeout=10,
+                prepare_threshold=None,
+                row_factory=dict_row,
+            )
         )
     db = sqlite3.connect(DATABASE, timeout=10)
     db.row_factory = sqlite3.Row
