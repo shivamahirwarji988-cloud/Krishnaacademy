@@ -46,8 +46,8 @@ outside the app instance, so they persist across restarts.
 4. In the Render service's Environment settings, set `DATABASE_URL` to the
    Neon connection string and `COACHING_ADMIN_PASSWORD` to a unique password
    of at least 14 characters. Keep both as secrets.
-5. Deploy. Share the generated `https://<service-name>.onrender.com/results`
-   address with students and keep `/admin` private.
+5. Deploy. Share `https://krishna-academy-results.onrender.com/results`
+   with students and keep `/admin` private.
 
 Render's free service may sleep when idle, so the first visit can take a little
 while to wake up. The generated hostname is assigned by Render; this app cannot
