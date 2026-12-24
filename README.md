@@ -53,3 +53,11 @@ Render's free service may sleep when idle, so the first visit can take a little
 while to wake up. The generated hostname is assigned by Render; this app cannot
 claim a custom domain on its own. Protect access to Neon and backups because
 the database contains student personal information and answer-copy images.
+
+## Android app
+
+The Android WebView app opens the student results page and admin panel on the
+configured Render URL. GitHub Actions builds an installable debug APK whenever
+Android project files are pushed to `main`; download it from the successful
+`Build Android APK` workflow run's Artifacts section. The Render service must
+be live for the app's pages and admin image uploads to work.
