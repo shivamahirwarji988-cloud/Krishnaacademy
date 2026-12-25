@@ -54,6 +54,16 @@ while to wake up. The generated hostname is assigned by Render; this app cannot
 claim a custom domain on its own. Protect access to Neon and backups because
 the database contains student personal information and answer-copy images.
 
+## Cloud dashboard prototype
+
+The **Amex Cloud dashboard** link opens `/platform`, a Render-inspired
+interactive UI prototype protected by the same admin sign-in. It can add
+sample project cards, show simulated deployment activity and edit demo
+environment variables.
+It does not connect to GitHub, build or run code, provide hosted app URLs, or
+create a hosting service. Demo projects and their sample values live in that
+browser's local storage; do not enter real credentials or API keys there.
+
 ## Android app
 
 The Android WebView app opens the student results page and admin panel on the

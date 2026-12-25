@@ -317,6 +317,9 @@ class AppHandler(BaseHTTPRequestHandler):
             "/result": ("index.html", "text/html; charset=utf-8"),
             "/student-results": ("index.html", "text/html; charset=utf-8"),
             "/admin": ("admin.html", "text/html; charset=utf-8"),
+            "/platform": ("platform.html", "text/html; charset=utf-8"),
+            "/platform.js": ("platform.js", "text/javascript; charset=utf-8"),
+            "/platform.css": ("platform.css", "text/css; charset=utf-8"),
             "/app.js": ("app.js", "text/javascript; charset=utf-8"),
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
         }

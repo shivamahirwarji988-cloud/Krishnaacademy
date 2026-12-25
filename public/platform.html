@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <link rel="icon" href="data:,">
+  <title>Deploys | Amex Cloud</title>
+  <link rel="stylesheet" href="/platform.css">
+  <script src="/platform.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/platform"><span class="brand-mark">A</span><span>amex<span class="brand-light">cloud</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <button class="workspace"><span class="workspace-icon">A</span> Personal workspace <span class="chevron">⌄</span></button>
+    <div class="nav-label">PLATFORM</div>
+    <a class="nav-link active" href="/platform"><span>▦</span> Projects</a>
+    <a class="nav-link" href="#activity"><span>◷</span> Activity</a>
+    <div class="sidebar-bottom"><a href="/">← Krishna Academy</a><span>UI prototype · browser demo</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumbs">Personal workspace <span>/</span> Projects</div><div class="top-actions"><span class="demo-chip">INTERACTIVE DEMO</span><button id="logout" class="logout">Sign out</button></div></header>
+    <section id="login" class="login-panel" hidden>
+      <div class="eyebrow">KRISHNA CLOUD</div><h1>Sign in to your workspace</h1><p>Use your Krishna Academy admin password.</p>
+      <form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Continue <span>→</span></button><p id="login-message" class="message" role="status"></p></form>
+    </section>
+    <div id="dashboard" hidden>
+      <div class="heading-row"><div><div class="eyebrow"><i></i> YOUR WORKSPACE</div><h1>Projects</h1><p>Explore a Render-style deployment dashboard — no server needed.</p></div><button id="new-app" class="primary">＋ New project</button></div>
+      <div class="info-banner"><span class="info-icon">i</span><div><strong>Dashboard prototype — no code is deployed.</strong><p>Projects, deploy activity and logs here are simulated and saved in this browser only. This demo does not connect to GitHub or run apps.</p></div></div>
+      <div class="toolbar"><div class="section-title">All projects <span id="project-count">0</span></div><button id="refresh" class="icon-button">↻ Refresh</button></div>
+      <div id="apps" class="app-list"></div>
+      <section id="activity" class="activity"><div class="section-title">Recent activity</div><div id="activity-list"></div></section>
+    </div>
+  </main>
+  <dialog id="create-dialog">
+    <form id="create-form" method="dialog">
+      <div class="dialog-heading"><div><div class="eyebrow">NEW PROJECT</div><h2>Connect a repository</h2></div><button type="button" class="close" data-close>×</button></div>
+      <p class="dialog-copy">Add a project to this browser demo. It will not connect to GitHub or deploy code.</p>
+      <label for="app-name">Project name</label><input id="app-name" name="name" maxlength="60" placeholder="my-awesome-app" required>
+      <label for="repository">Public GitHub repository</label><input id="repository" name="repository" type="url" placeholder="https://github.com/owner/repository" required>
+      <div class="field-pair"><div><label for="branch">Branch</label><input id="branch" name="branch" value="main" required></div><div><label for="container-port">Container port</label><input id="container-port" name="container_port" type="number" value="8080" min="1" max="65535" required></div></div>
+      <p id="create-message" class="message" role="status"></p><div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" type="submit">Add demo project <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog"><div id="detail-content"></div></dialog>
+</body>
+</html>
