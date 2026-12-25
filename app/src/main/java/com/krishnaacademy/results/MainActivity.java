@@ -2,6 +2,7 @@ package com.krishnaacademy.results;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -139,16 +140,24 @@ public final class MainActivity extends Activity {
                     filePathCallback.onReceiveValue(null);
                 }
                 filePathCallback = callback;
-                Intent intent = params.createIntent();
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("image/*");
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                intent.putExtra(
+                        Intent.EXTRA_ALLOW_MULTIPLE,
+                        params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE
+                );
                 try {
-                    startActivityForResult(intent, FILE_CHOOSER_REQUEST);
+                    startActivityForResult(
+                            Intent.createChooser(intent, "Select answer-copy photos"),
+                            FILE_CHOOSER_REQUEST
+                    );
                     return true;
                 } catch (ActivityNotFoundException exception) {
+                    callback.onReceiveValue(null);
                     filePathCallback = null;
                     Toast.makeText(MainActivity.this, "Image picker is unavailable.", Toast.LENGTH_SHORT).show();
-                    return false;
+                    return true;
                 }
             }
         });
@@ -161,6 +170,17 @@ public final class MainActivity extends Activity {
             return;
         }
         Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+        if (resultCode == RESULT_OK && (results == null || results.length == 0) && data != null) {
+            ClipData clipData = data.getClipData();
+            if (clipData != null && clipData.getItemCount() > 0) {
+                results = new Uri[clipData.getItemCount()];
+                for (int i = 0; i < clipData.getItemCount(); i++) {
+                    results[i] = clipData.getItemAt(i).getUri();
+                }
+            } else if (data.getData() != null) {
+                results = new Uri[]{data.getData()};
+            }
+        }
         filePathCallback.onReceiveValue(results);
         filePathCallback = null;
     }

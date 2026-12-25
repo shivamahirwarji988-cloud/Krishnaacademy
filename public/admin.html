@@ -80,8 +80,8 @@
               <div><label for="pages-test">Test</label><select id="pages-test" name="test_id" required><option value="">Select test</option></select></div>
               <div><label for="pages-roll">Student roll number</label><input id="pages-roll" name="roll" maxlength="20" placeholder="e.g. 11024" required></div>
             </div>
-            <label for="pages-files">Answer-copy images <span class="label-hint">JPG, PNG or WEBP · up to 20 pages</span></label>
-            <input id="pages-files" name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+            <label for="pages-files">Answer-copy photos <span class="label-hint">JPG, PNG or WEBP · max 8 MB each · up to 20 pages</span></label>
+            <input id="pages-files" name="files" type="file" accept="image/*" multiple required>
             <button class="button button-secondary" type="submit">Upload pages <span aria-hidden="true">↑</span></button>
             <p id="pages-message" class="form-message" role="status" aria-live="polite"></p>
           </form>
